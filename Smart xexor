@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16a34a">
+<title>Smart Xerox | Smart Printing Management</title>
+<meta name="description" content="Smart Xerox makes document uploads, printing orders and shop billing simple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#16a34a;
+  --dark:#14532d;
+  --yellow:#facc15;
+  --mint:#e9f9ef;
+  --text:#17251c;
+  --muted:#64748b;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:#f7fcf8;color:var(--text);
+  line-height:1.6;
+}
+header {
+  position:sticky;top:0;z-index:10;
+  background:#ffffffed;backdrop-filter:blur(12px);
+  border-bottom:1px solid #e5eee7;
+}
+.nav {
+  max-width:1100px;margin:auto;padding:13px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand {display:flex;align-items:center;gap:10px}
+.logo {
+  width:43px;height:43px;border-radius:13px;
+  background:var(--green);color:white;
+  display:grid;place-items:center;font-size:23px;
+}
+.brand strong {display:block;font-size:19px}
+.brand small {display:block;font-size:10px;color:var(--green);letter-spacing:2px}
+nav {display:flex;align-items:center;gap:20px}
+nav a {text-decoration:none;color:#334155;font-size:13px;font-weight:600}
+.online {
+  color:var(--dark);background:var(--mint);
+  padding:6px 11px;border-radius:30px;font-size:11px;
+}
+.hero {
+  max-width:1100px;margin:auto;padding:75px 20px 65px;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:35px;align-items:center;
+}
+.pill {
+  display:inline-block;background:var(--mint);color:var(--dark);
+  padding:7px 13px;border-radius:30px;font-size:12px;font-weight:600;
+}
+h1 {font-size:clamp(39px,6vw,65px);line-height:1.12;margin:20px 0}
+h1 span {color:var(--green)}
+.hero p {color:var(--muted);max-width:530px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn {
+  display:inline-block;border:0;border-radius:11px;
+  padding:13px 19px;font-size:14px;font-weight:700;
+  cursor:pointer;text-decoration:none;text-align:center;
+}
+.primary {background:var(--green);color:white}
+.secondary {background:white;color:var(--dark);border:1px solid #dce9df}
+.btn:hover {transform:translateY(-2px)}
+.preview {
+  background:linear-gradient(145deg,#dff8e8,#ffffff);
+  border:1px solid #d5efdc;border-radius:25px;
+  padding:25px;box-shadow:0 15px 35px #14532d12;
+}
+.printer {
+  background:white;border-radius:20px;padding:28px;
+  text-align:center;
+}
+.printer-icon {font-size:75px}
+.preview h3 {margin:12px 0}
+.preview p {font-size:13px}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat {background:white;border-radius:12px;padding:13px;text-align:center}
+.stat strong {color:var(--green);font-size:20px;display:block}
+section {padding:60px 20px}
+.section-inner {max-width:1050px;margin:auto}
+.section-heading {text-align:center;margin-bottom:30px}
+.section-heading h2 {font-size:30px}
+.section-heading p {color:var(--muted);margin-top:5px}
+.features,.plans,.steps {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card {
+  background:white;border:1px solid #e5eee7;border-radius:17px;
+  padding:22px;box-shadow:0 5px 18px #14251a08;
+}
+.feature-icon {font-size:28px}
+.card h3 {font-size:17px;margin:10px 0 5px}
+.card p {font-size:13px;color:var(--muted)}
+.pricing {background:#effaf2}
+.plan-price {font-size:34px;font-weight:800;margin:13px 0}
+.plan-price small {font-size:13px;color:var(--muted)}
+.plan ul {list-style:none;margin:17px 0}
+.plan li {font-size:13px;padding:5px 0}
+.best {border:2px solid var(--green);position:relative}
+.best-label {
+  display:inline-block;background:var(--green);color:white;
+  padding:4px 9px;border-radius:20px;font-size:10px;
+}
+.steps .card {text-align:center}
+.step-number {
+  background:var(--mint);color:var(--green);
+  width:42px;height:42px;display:grid;place-items:center;
+  margin:auto;border-radius:50%;font-weight:800;
+}
+.printer-section {background:white}
+.help {margin-top:22px;color:var(--muted);font-size:13px}
+footer {background:#123d26;color:#d9f5e1;padding:30px 20px;text-align:center}
+footer p {font-size:12px;margin-top:5px;color:#b8d7c1}
+@media(max-width:700px) {
+  nav {gap:10px}
+  nav a {font-size:11px}
+  .hero {grid-template-columns:1fr;padding-top:48px}
+  .preview {max-width:430px;margin:auto;width:100%}
+  .features,.plans,.steps {grid-template-columns:1fr}
+  section {padding:45px 18px}
+}
+@media(max-width:390px) {
+  nav a {display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">▣</div>
+      <div><strong>Smart Xerox</strong><small>SMART PRINTING</small></div>
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#guide">Guide</a>
+      <span class="online">● Online</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="pill">● Smart printing management platform</span>
+    <h1>Your shop.<br>Your printer.<br><span>Made smarter.</span></h1>
+    <p>Receive customer documents through QR codes, manage printing orders and simplify your Xerox shop billing with Smart Xerox Desktop.</p>
+    <div class="actions">
+      <a class="btn primary" href="#pricing">Explore Plans →</a>
+      <a class="btn secondary" href="#guide">How it works</a>
+    </div>
+  </div>
+  <div class="preview">
+    <div class="printer">
+      <div class="printer-icon">🖨️</div>
+      <h3>Smart Xerox Desktop</h3>
+      <p>Your printing shop, organized in one place.</p>
+      <div class="stats">
+        <div class="stat"><strong>QR</strong><small>Customer Upload</small></div>
+        <div class="stat"><strong>Auto</strong><small>Print Orders</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Everything your print shop needs</h2>
+      <p>Simple tools for everyday printing work.</p>
+    </div>
+    <div class="features">
+      <div class="card">
+        <div class="feature-icon">📱</div>
+        <h3>QR File Upload</h3>
+        <p>Let customers upload documents directly from their phones.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">📂</div>
+        <h3>Order Management</h3>
+        <p>Keep customer printing jobs organized and easy to find.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🖨️</div>
+        <h3>Easy Printing</h3>
+        <p>Manage printing jobs from your Windows desktop application.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">₹</div>
+        <h3>Smart Billing</h3>
+        <p>Calculate printing charges using your shop's configured rates.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">📊</div>
+        <h3>Print History</h3>
+        <p>Review previous jobs and keep track of shop activity.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon">🔔</div>
+        <h3>Live Orders</h3>
+        <p>Receive new customer orders in your desktop application.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Simple and transparent pricing</h2>
+      <p>Choose the subscription that works for your shop.</p>
+    </div>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Monthly Plan</h3>
+        <div class="plan-price">₹10 <small>/ month</small></div>
+        <ul>
+          <li>✓ Customer QR code</li>
+          <li>✓ Order management</li>
+          <li>✓ Printing support</li>
+          <li>✓ Billing tools</li>
+          <li>✓ Software updates</li>
+        </ul>
+        <button class="btn secondary" onclick="buyPlan('monthly')">Choose Monthly</button>
+      </div>
+      <div class="card plan best">
+        <span class="best-label">BEST VALUE</span>
+        <h3>Yearly Plan</h3>
+        <div class="plan-price">₹3650 <small>/ year</small></div>
+        <ul>
+          <li>✓ Customer QR code</li>
+          <li>✓ Order management</li>
+          <li>✓ Printing support</li>
+          <li>✓ Billing tools</li>
+          <li>✓ Software updates</li>
+        </ul>
+        <button class="btn primary" onclick="buyPlan('yearly')">Choose Yearly</button>
+      </div>
+      <div class="card plan">
+        <h3>Need help?</h3>
+        <div class="plan-price">Smart <small>support</small></div>
+        <p>Learn how Smart Xerox can help organize your printing shop.</p>
+        <a class="btn secondary" href="#guide" style="margin-top:20px">View Guide</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:#64748b;font-size:12px;margin-top:20px">
+      Payment checkout will be connected in a later development phase.
+    </p>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>How Smart Xerox works</h2>
+      <p>Three simple steps to organize printing orders.</p>
+    </div>
+    <div class="steps">
+      <div class="card">
+        <div class="step-number">1</div>
+        <h3>Customer scans QR</h3>
+        <p>Customer opens your shop's upload page.</p>
+      </div>
+      <div class="card">
+        <div class="step-number">2</div>
+        <h3>Upload documents</h3>
+        <p>Customer submits files and printing options.</p>
+      </div>
+      <div class="card">
+        <div class="step-number">3</div>
+        <h3>Approve and print</h3>
+        <p>Shop owner reviews the job and manages printing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="printer-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <h2>Built for printing shops</h2>
+      <p>Designed to make your daily shop work simpler.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="feature-icon">🖨️</div>
+      <h3>Smart Xerox Desktop for Windows</h3>
+      <p>Desktop software, printer integration and automatic order processing are being developed.</p>
+      <p style="margin-top:12px;color:#16a34a;font-weight:700">Coming soon</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h3>▣ Smart Xerox</h3>
+  <p>Scan. Upload. Approve. Print.</p>
+  <p>© 2026 Smart Xerox. All rights reserved.</p>
+</footer>
+
+<script>
+function buyPlan(plan) {
+  alert("Thank you for choosing the " +
+    (plan === "monthly" ? "Monthly" : "Yearly") +
+    " Smart Xerox plan. Secure payment checkout is coming soon.");
+}
+</script>
+</body>
+</html>
